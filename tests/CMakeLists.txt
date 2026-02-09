@@ -1,0 +1,17 @@
+find_package(PkgConfig REQUIRED)
+pkg_check_modules(CMOCKA REQUIRED cmocka)
+
+function(add_dupfind_test name)
+    add_executable(${name} ${name}.c)
+    target_link_libraries(${name} PRIVATE libdupfind ${CMOCKA_LIBRARIES})
+    target_include_directories(${name} PRIVATE ${CMOCKA_INCLUDE_DIRS})
+    add_test(NAME ${name} COMMAND ${name})
+endfunction()
+
+add_dupfind_test(test_dynarray)
+add_dupfind_test(test_args)
+add_dupfind_test(test_hasher)
+add_dupfind_test(test_walker)
+add_dupfind_test(test_grouper)
+add_dupfind_test(test_dirgroup)
+add_dupfind_test(test_output)
