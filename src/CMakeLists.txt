@@ -7,6 +7,7 @@ add_library(libdupfind STATIC
     grouper.c
     dirgroup.c
     output.c
+    interactive.c
     progress.c
 )
 

@@ -14,6 +14,7 @@ static void test_defaults(void **state)
     assert_int_equal(dupfind_parse_args(1, argv, &opts), 0);
     assert_false(opts.json_output);
     assert_false(opts.by_directory);
+    assert_false(opts.interactive);
     assert_true(opts.recursive);
     assert_false(opts.show_help);
     assert_false(opts.show_version);
@@ -121,6 +122,26 @@ static void test_combined_options(void **state)
     assert_string_equal(opts.paths[0], "/tmp");
 }
 
+static void test_interactive_long(void **state)
+{
+    (void)state;
+    char *argv[] = {"dupfind", "--interactive", "/tmp", NULL};
+    dupfind_options opts;
+    assert_int_equal(dupfind_parse_args(3, argv, &opts), 0);
+    assert_true(opts.interactive);
+    assert_int_equal(opts.path_count, 1);
+    assert_string_equal(opts.paths[0], "/tmp");
+}
+
+static void test_interactive_short(void **state)
+{
+    (void)state;
+    char *argv[] = {"dupfind", "-i", NULL};
+    dupfind_options opts;
+    assert_int_equal(dupfind_parse_args(2, argv, &opts), 0);
+    assert_true(opts.interactive);
+}
+
 int main(void)
 {
     const struct CMUnitTest tests[] = {
@@ -135,6 +156,8 @@ int main(void)
         cmocka_unit_test(test_by_directory_long),
         cmocka_unit_test(test_by_directory_short),
         cmocka_unit_test(test_combined_options),
+        cmocka_unit_test(test_interactive_long),
+        cmocka_unit_test(test_interactive_short),
     };
     return cmocka_run_group_tests(tests, NULL, NULL);
 }

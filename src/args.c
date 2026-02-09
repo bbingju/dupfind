@@ -9,6 +9,7 @@ static const char *default_path = ".";
 static const struct option long_options[] = {
     {"json",         no_argument, NULL, 'j'},
     {"by-directory", no_argument, NULL, 'd'},
+    {"interactive",  no_argument, NULL, 'i'},
     {"no-recursive", no_argument, NULL, 'n'},
     {"help",         no_argument, NULL, 'h'},
     {"version",      no_argument, NULL, 'v'},
@@ -22,13 +23,16 @@ int dupfind_parse_args(int argc, char *argv[], dupfind_options *opts)
 
     optind = 1;
     int ch;
-    while ((ch = getopt_long(argc, argv, "jdnhv", long_options, NULL)) != -1) {
+    while ((ch = getopt_long(argc, argv, "jdinhv", long_options, NULL)) != -1) {
         switch (ch) {
         case 'j':
             opts->json_output = true;
             break;
         case 'd':
             opts->by_directory = true;
+            break;
+        case 'i':
+            opts->interactive = true;
             break;
         case 'n':
             opts->recursive = false;
@@ -64,6 +68,7 @@ void dupfind_print_usage(const char *prog_name)
            "Options:\n"
            "  -j, --json           Output results as JSON\n"
            "  -d, --by-directory   Group duplicates by directory pair\n"
+           "  -i, --interactive    Interactively select files to delete\n"
            "  -n, --no-recursive   Do not recurse into subdirectories\n"
            "  -h, --help           Show this help message\n"
            "  -v, --version        Show version\n"

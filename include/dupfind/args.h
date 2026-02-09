@@ -9,6 +9,7 @@ typedef struct {
     bool         json_output;
     bool         by_directory;
     bool         recursive;
+    bool         interactive;
     bool         show_help;
     bool         show_version;
 } dupfind_options;

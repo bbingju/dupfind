@@ -2,6 +2,7 @@
 #include "dupfind/dirgroup.h"
 #include "dupfind/errors.h"
 #include "dupfind/grouper.h"
+#include "dupfind/interactive.h"
 #include "dupfind/output.h"
 #include "dupfind/progress.h"
 #include "dupfind/walker.h"
@@ -28,6 +29,11 @@ int main(int argc, char *argv[])
     if (opts.show_version) {
         printf("dupfind %s\n", DUPFIND_VERSION);
         return 0;
+    }
+
+    if (opts.interactive && opts.json_output) {
+        dupfind_error("--interactive and --json cannot be used together");
+        return 1;
     }
 
     for (int i = 0; i < opts.path_count; i++) {
@@ -69,13 +75,17 @@ int main(int argc, char *argv[])
             dupfind_error("failed to build directory groups");
             return 1;
         }
-        if (opts.json_output)
+        if (opts.interactive)
+            interactive_run_by_dir(stdin, stdout, &dir_result);
+        else if (opts.json_output)
             output_print_json_by_dir(stdout, &dir_result);
         else
             output_print_text_by_dir(stdout, &dir_result);
         dirgroup_free(&dir_result);
     } else {
-        if (opts.json_output)
+        if (opts.interactive)
+            interactive_run(stdin, stdout, &result);
+        else if (opts.json_output)
             output_print_json(stdout, &result);
         else
             output_print_text(stdout, &result);
